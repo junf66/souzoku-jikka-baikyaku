@@ -9,7 +9,7 @@
  *   areas/city/<city-slug>/index.html   （主要13都市）
  *
  * フェーズ2でAPI取得結果をデータJSONに差し込み、本スクリプトを再実行する。
- * いまは noindex,follow で出力する（実データ未差し込みのため）。
+ * 実データ差し込み済みのため index,follow で出力する。
  */
 
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
@@ -71,7 +71,7 @@ const head = ({ title, description, canonical, ogType = "article" }) => `<!DOCTY
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
-  <meta name="robots" content="noindex,follow" />
+  <meta name="robots" content="index,follow" />
   <link rel="canonical" href="${esc(canonical)}" />
   <meta property="og:type" content="${ogType}" />
   <meta property="og:url" content="${esc(canonical)}" />
