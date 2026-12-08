@@ -615,6 +615,32 @@ a:hover { color: var(--primary); }
   color: var(--text-muted);
   margin: 0 0 10px;
 }
+/* 相場の集計範囲（どこ・どの種類・いつ・何件） */
+.stats-scope__note {
+  font-size: 13px;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  background: var(--surface-alt);
+  border-left: 3px solid var(--border-strong);
+  border-radius: 4px;
+}
+.stats-scope {
+  margin: 0 0 12px;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+}
+.stats-scope__row {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.stats-scope dt { color: var(--text-muted); font-weight: 600; }
+.stats-scope dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .stats-scope__row { grid-template-columns: 1fr; gap: 2px; }
+}
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr;

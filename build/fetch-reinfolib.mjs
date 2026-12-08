@@ -21,6 +21,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { summarize, periodToNum } from "./lib-coverage.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -78,44 +79,8 @@ async function pool(items, fn, concurrency) {
 }
 
 /* ---------- stats ---------- */
-
-function toPriceNumbers(records) {
-  const arr = [];
-  for (const r of records) {
-    const p = Number(r.TradePrice);
-    if (!Number.isFinite(p) || p <= 0) continue;
-    arr.push(p);
-  }
-  return arr;
-}
-
-function percentile(sorted, p) {
-  if (sorted.length === 0) return null;
-  const idx = (sorted.length - 1) * p;
-  const lo = Math.floor(idx), hi = Math.ceil(idx);
-  if (lo === hi) return sorted[lo];
-  return sorted[lo] * (hi - idx) + sorted[hi] * (idx - lo);
-}
-
-function summarize(prices, period) {
-  if (prices.length === 0) return null;
-  const sorted = [...prices].sort((a, b) => a - b);
-  return {
-    period,
-    count: sorted.length,
-    low: Math.round(percentile(sorted, 0.10)),
-    high: Math.round(percentile(sorted, 0.90)),
-    median: Math.round(percentile(sorted, 0.50)),
-  };
-}
-
-// "2024年第3四半期" → 20243 （新しいほど大きい）
-function periodToOrder(period) {
-  if (!period) return 0;
-  const m = String(period).match(/(\d+)年第([1-4])四半期/);
-  if (!m) return 0;
-  return Number(m[1]) * 10 + Number(m[2]);
-}
+// 集計（価格・期間・市区町村・種類）は lib-coverage.mjs。期間は取引そのものから算出する
+const periodToOrder = periodToNum;
 
 // 表示用に必要なフィールドだけ残す
 function trimRecord(r) {
@@ -137,21 +102,22 @@ function trimRecord(r) {
 /* ---------- run ---------- */
 
 (async () => {
-  const period = YEARS.length === 1
+  // 取得リクエストの条件（参考用。ページの「取引時期」には使わない）
+  const requestPeriod = YEARS.length === 1
     ? `${YEARS[0]}年 Q${QUARTERS.join("・Q")}`
     : `${YEARS[0]}年〜${YEARS[YEARS.length - 1]}年`;
-  console.log(`Period: ${period}`);
+  console.log(`Request: ${requestPeriod}`);
   console.log(`Years: ${YEARS.join(", ")}  Quarters: ${QUARTERS.join(", ")}`);
   console.log(`Worker: ${WORKER}`);
   console.log(`Cities: ${cities.length} / Concurrency: ${CONCURRENCY}`);
 
   const stats = {};
-  const prefBuckets = new Map(); // pref_code -> [prices...]
   const prefRecords = new Map(); // pref_code -> [records...]
 
   mkdirSync(join(ROOT, "data/transactions"), { recursive: true });
 
   const fetchedAt = new Date().toISOString();
+  const meta = { request_period: requestPeriod, fetched_at: fetchedAt };
 
   for (const c of cities) {
     const wardCodes = (c.wards || c.code).split(",");
@@ -165,12 +131,10 @@ function trimRecord(r) {
     }
     console.log(`\n${c.name} (${c.code}) — ${tasks.length} requests`);
     const allRecords = (await pool(tasks, fetchOne, CONCURRENCY)).flat();
-    const prices = toPriceNumbers(allRecords);
-
-    const summary = summarize(prices, period);
+    const summary = summarize(allRecords, meta);
     if (summary) {
       stats[`city:${c.code}`] = summary;
-      console.log(`  ${c.name}: ${summary.count} records, median ${summary.median.toLocaleString()}`);
+      console.log(`  ${c.name}: ${summary.count} priced records (${summary.period_start}〜${summary.period_end}), median ${summary.median.toLocaleString()}`);
     } else {
       console.log(`  ${c.name}: no data`);
     }
@@ -184,7 +148,7 @@ function trimRecord(r) {
       key: `city:${c.code}`,
       name: c.name,
       pref_code: c.pref_code,
-      period,
+      request_period: requestPeriod,
       fetched_at: fetchedAt,
       total: allRecords.length,
       kept: kept.length,
@@ -195,22 +159,16 @@ function trimRecord(r) {
       JSON.stringify(cityFile, null, 2)
     );
 
-    // pref-level aggregation
-    const pb = prefBuckets.get(c.pref_code) || [];
-    pb.push(...prices);
-    prefBuckets.set(c.pref_code, pb);
-
+    // pref-level aggregation（その県で取得した都市の取引だけ。県全体ではない）
     const pr = prefRecords.get(c.pref_code) || [];
     pr.push(...sortedRec);
     prefRecords.set(c.pref_code, pr);
   }
 
   // pref-level
-  for (const [prefCode, prices] of prefBuckets) {
-    const s = summarize(prices, period);
-    if (s) stats[`pref:${prefCode}`] = s;
-  }
   for (const [prefCode, records] of prefRecords) {
+    const s = summarize(records, meta);
+    if (s) stats[`pref:${prefCode}`] = s;
     const sorted = [...records].sort(
       (a, b) => periodToOrder(b.Period) - periodToOrder(a.Period)
     );
@@ -218,7 +176,7 @@ function trimRecord(r) {
     const prefFile = {
       key: `pref:${prefCode}`,
       pref_code: prefCode,
-      period,
+      request_period: requestPeriod,
       fetched_at: fetchedAt,
       total: records.length,
       kept: kept.length,
