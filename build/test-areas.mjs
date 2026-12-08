@@ -1,4 +1,4 @@
-// 地域ページの相場表示テスト:  node --test build/
+// 地域ページの相場表示テスト:  node --test build/test-areas.mjs
 // 先に node build/generate-areas.mjs で areas/ を生成しておくこと
 import { test } from "node:test";
 import assert from "node:assert/strict";

@@ -28,7 +28,7 @@ node build/generate-areas.mjs
 
 ## テスト（地域ページの相場表示）
 ```
-node --test build/
+node --test build/test-areas.mjs
 ```
 - 相場の数字のそばに「集計した市区町村・種類・取引時期・件数・取得日」が出ているか、JSONリンクの件数が実ファイルと合っているかを確認する
 
