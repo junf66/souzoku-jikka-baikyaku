@@ -208,9 +208,9 @@ function leaveRisks(input) {
     "草木の繁茂・雪害など、近隣トラブルにつながる管理対応が必要です",
   ];
   if (input.condition === "damaged" || input.condition === "unknown") {
-    items.push("劣化が進むと「管理不全空家」「特定空家」に指定され、固定資産税の住宅用地特例が外れる可能性があります");
+    items.push("劣化が進み「管理不全空家」「特定空家」として市区町村から勧告を受けると、固定資産税の住宅用地特例（税の軽減）が外れます");
   } else {
-    items.push("管理不全空家・特定空家の指定リスクがあり、指定されると固定資産税の住宅用地特例が外れる可能性があります");
+    items.push("管理が行き届かず「管理不全空家」「特定空家」として市区町村から勧告を受けると、固定資産税の住宅用地特例（税の軽減）が外れます");
   }
   if (input.locationType !== "urban") {
     items.push("地方・郊外では時間経過とともに売却価格が下振れする可能性があります");
@@ -294,7 +294,7 @@ function renderResult(input) {
 
   // 売却目安
   document.getElementById("r-sale-value").textContent = formatYenRange(sale.low, sale.high);
-  document.getElementById("r-sale-sub").textContent = "近隣取引から見た参考価格レンジ（査定額ではありません）";
+  document.getElementById("r-sale-sub").textContent = "仮の土地単価による目安（査定額ではありません）";
 
   // 売却向き
   document.getElementById("r-sellfit-value").textContent = sellFit.label;

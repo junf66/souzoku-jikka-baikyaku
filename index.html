@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>相続した実家の売却目安診断｜売る・貸す・解体の判断材料を確認</title>
-  <meta name="description" content="相続した実家を売るべきか、貸すべきか、解体すべきか迷っている方向けの簡易診断。近隣取引から見た売却参考価格、解体費、貸す現実度、放置リスクを確認できます。" />
+  <meta name="description" content="相続した実家を売るべきか、貸すべきか、解体すべきか迷っている方向けの簡易診断。売却価格と解体費の目安、貸す現実度、放置リスクを確認できます。" />
   <meta name="robots" content="index,follow" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="google-site-verification" content="U3n-4j5aBHKgRIzKb883VJ4mc6gjQjmZ0Sl7buDoE4w" />
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jikka-uru.jp/" />
   <meta property="og:title" content="相続した実家の売却目安診断｜売る・貸す・解体の判断材料を確認" />
-  <meta property="og:description" content="近隣取引をもとにした参考価格、古家リスク、解体費、貸す現実度をまとめて確認。査定前に判断材料を整理するための簡易ツール。" />
+  <meta property="og:description" content="売却価格と解体費の目安、貸す現実度、放置リスクをまとめて確認。査定前に判断材料を整理するための簡易ツール。" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="favicon.svg" />
@@ -40,7 +40,7 @@
         <p class="hero__eyebrow">相続した実家・空き家のための簡易診断</p>
         <h1 class="hero__title">相続した実家の売却目安診断</h1>
         <p class="hero__lead">
-          近隣取引をもとにした参考価格、古家リスク、解体費、貸す現実度をまとめて確認。査定前に判断材料を整理するための簡易ツール。
+          売却価格と解体費の目安、貸す現実度、放置リスクをまとめて確認。査定前に判断材料を整理するための簡易ツール。
         </p>
         <ul class="hero__notes">
           <li>査定額ではなく参考価格</li>
@@ -109,7 +109,7 @@
               <button type="submit" class="btn btn--primary">この内容で診断する</button>
               <button type="reset" class="btn btn--ghost">入力をクリア</button>
             </div>
-            <p class="form-disclaimer">本診断は近隣取引・統計データの考え方に基づく概算であり、査定額ではありません。最終的な金額・可否は、不動産会社による現地査定や専門家への確認が必要です。</p>
+            <p class="form-disclaimer">本診断は、所在地タイプごとの仮の単価を使った概算です。お住まいの地域の実際の取引価格は反映しておらず、査定額ではありません。最終的な金額・可否は、不動産会社による現地査定や専門家への確認が必要です。</p>
           </form>
         </div>
 
@@ -122,16 +122,16 @@
               <article class="result-item" data-key="sale">
                 <header class="result-item__head">
                   <h3>売却目安</h3>
-                  <span class="badge badge--strong" title="近隣取引データの考え方に基づく">根拠 強</span>
+                  <span class="badge badge--ref">簡易計算</span>
                 </header>
                 <p class="result-item__value" id="r-sale-value">―</p>
-                <p class="result-item__sub" id="r-sale-sub">近隣取引から見た参考価格レンジ</p>
+                <p class="result-item__sub" id="r-sale-sub">仮の土地単価による目安（査定額ではありません）</p>
               </article>
 
               <article class="result-item" data-key="sellfit">
                 <header class="result-item__head">
                   <h3>売却向き</h3>
-                  <span class="badge badge--strong">根拠 強</span>
+                  <span class="badge badge--ref">簡易計算</span>
                 </header>
                 <p class="result-item__value" id="r-sellfit-value">―</p>
                 <p class="result-item__sub" id="r-sellfit-sub">立地・築年・接道から判定</p>
@@ -140,17 +140,17 @@
               <article class="result-item" data-key="rent">
                 <header class="result-item__head">
                   <h3>貸す現実度</h3>
-                  <span class="badge badge--mid">根拠 中</span>
+                  <span class="badge badge--ref">簡易計算</span>
                 </header>
                 <p class="result-item__value" id="r-rent-value">―</p>
-                <p class="result-item__sub" id="r-rent-sub">需要・状態・接道から推定</p>
+                <p class="result-item__sub" id="r-rent-sub">立地・状態・築年・接道から判定</p>
                 <div class="meter" aria-hidden="true"><span id="r-rent-bar" class="meter__bar"></span></div>
               </article>
 
               <article class="result-item" data-key="demolish">
                 <header class="result-item__head">
                   <h3>解体費</h3>
-                  <span class="badge badge--ref">根拠 参考</span>
+                  <span class="badge badge--ref">簡易計算</span>
                 </header>
                 <p class="result-item__value" id="r-demolish-value">―</p>
                 <p class="result-item__sub" id="r-demolish-sub">木造住宅の概算（坪単価ベース）</p>
@@ -159,7 +159,7 @@
               <article class="result-item result-item--full" data-key="leave">
                 <header class="result-item__head">
                   <h3>放置リスク</h3>
-                  <span class="badge badge--mid">根拠 中</span>
+                  <span class="badge badge--ref">一般的な注意点</span>
                 </header>
                 <p class="result-item__value" id="r-leave-value">―</p>
                 <ul class="risk-list" id="r-leave-list"></ul>
@@ -191,15 +191,11 @@
               <section class="tab-panel" role="tabpanel" data-tab-panel="leave">
                 <h3>放置した場合に発生しうること</h3>
                 <ul id="reason-leave" class="reason-list"></ul>
-                <p class="muted">※ 管理不全空家・特定空家に指定されると固定資産税の住宅用地特例が外れる可能性があります。自治体ごとの運用確認が必要です。</p>
+                <p class="muted">※ 管理不全空家・特定空家として市区町村から勧告を受けると、固定資産税の住宅用地特例（税の軽減）が外れます。対応の進め方は自治体に確認してください。</p>
               </section>
             </div>
 
-            <div class="cta-block">
-              <p class="cta-block__lead">参考レンジを踏まえ、実際の売却額や買取条件を確認したい方は、無料査定で具体的な金額を比較できます。</p>
-              <a href="#" class="btn btn--cta">無料査定／買取相談へ</a>
-              <p class="cta-block__note">複数社への相談で価格の妥当性を確認できます。査定は無料・現地確認の有無は依頼先により異なります。</p>
-            </div>
+            <!-- 査定サービスへの案内は、リンク先が決まるまで非表示（2026-12-22） -->
           </div>
         </div>
       </div>
@@ -208,8 +204,8 @@
     <section id="areas" class="areas">
       <div class="container">
         <div class="card areas-card">
-          <h2 class="section-title">地域別の参考相場ページ</h2>
-          <p class="section-sub">所在地別に、近隣取引価格、地価公示・地価調査、空き家率、将来推計人口の参考値を順次公開予定です。気になる地域から確認できます。</p>
+          <h2 class="section-title">地域別の取引データページ</h2>
+          <p class="section-sub">国土交通省 不動産情報ライブラリの取引データをもとに、価格帯・中央値・取引事例を掲載しています。</p>
 
           <h3 class="areas-heading">都道府県から探す</h3>
           <ul class="area-links" aria-label="都道府県別ページ">
@@ -279,7 +275,7 @@
             <li><a href="/areas/city/fukuoka/">福岡市</a></li>
           </ul>
 
-          <p class="muted">※ 各エリアの実データ（取引価格、地価公示・地価調査、空き家率、将来推計人口、相場マップ）は順次反映予定です。現在は地域構造のみ公開しています。</p>
+          <p class="muted">※ 都道府県ページは県全体ではなく、主な市（東京都は23区）の取引だけを集計しています。土地・戸建て・マンションなどを合算した数値です。集計した範囲と時期は各ページに記載しています。</p>
         </div>
       </div>
     </section>
@@ -292,15 +288,11 @@
             相続した実家・空き家を「売る・貸す・解体・放置」のどれが合っているかを整理するための簡易診断ツールです。所在地タイプや築年数などのざっくりした入力だけで、参考価格・解体費の概算、貸す現実度のスコア、放置リスクの注意点を一画面で確認できます。
           </p>
           <p>
-            算出には近隣取引・統計データの考え方を反映していますが、結果は<strong>査定額ではなく参考値</strong>です。最終的な金額・可否は、必ず不動産会社の査定や専門家への確認をおすすめします。
+            診断は、所在地タイプ（都市部・郊外・地方）ごとの仮の土地単価と、築年数・建物の状態・接道による補正で計算しています。実際の取引データは診断の計算には使っていないため、結果は<strong>査定額ではなく大まかな目安</strong>です。最終的な金額・可否は、必ず不動産会社の査定や専門家への確認をおすすめします。
           </p>
-          <ul class="data-source-list">
-            <li>近隣の取引価格・成約価格情報（国土交通省 不動産情報ライブラリ）</li>
-            <li>地価公示・都道府県地価調査</li>
-            <li>住宅・土地統計調査、市区町村別 空き家率</li>
-            <li>将来推計人口</li>
-          </ul>
-          <p class="muted">※ MVP版では仮の単価・係数で計算しています。今後、上記データに差し替えていく設計としています。</p>
+          <p>
+            実際の取引価格は<a href="#areas">地域別の取引データページ</a>で確認できます（出典：国土交通省 不動産情報ライブラリ）。
+          </p>
         </div>
       </div>
     </section>
