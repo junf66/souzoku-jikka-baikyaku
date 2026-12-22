@@ -19,6 +19,7 @@
 | `build/fetch-reinfolib.mjs` | 国交省 不動産情報ライブラリから取引データ取得 |
 | `data/` | 都道府県・都市・取引データ |
 | `.github/workflows/` | データ更新ワークフロー（手動実行） |
+| `guide/<記事名>/index.html` | 記事ページ（手書き）。追加したら `index.html`・`sitemap.html`・`sitemap.xml` にもリンクを足す |
 | `sitemap.xml` / `robots.txt` | Search Console用 |
 
 ## 地域ページの再生成
